@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -10,24 +10,22 @@
 </head>
 <body>
 
-<div class="admin-wrapper">
-    {{--Sidebar--}}
+<div class="admin-wrapper flex w-full">
+
     @include('admin.layouts.sidebar')
-
-    <div class="main-content">
-
+    <div class="main-content flex flex-col w-full">
         {{--Header--}}
         @include('admin.layouts.header')
 
         {{--Page Content--}}
-        <main>
+        <main class="w-full flex justify-center">
             @yield('content')
         </main>
-
-        {{--Footer--}}
-        @include('admin.layouts.footer')
-
     </div>
+    {{--Footer--}}
+    @include('admin.layouts.footer')
+
+
 </div>
 
 </body>

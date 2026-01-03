@@ -8,5 +8,4 @@
     <h2>Welcome Admin</h2>
     <p>This is the dashboard.</p>
 </div>
-
 @endsection

@@ -1,4 +1,5 @@
-/*admin*/
-body{
+@import "../shared/base.css";
 
+body{
+    direction: rtl;
 }
