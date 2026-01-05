@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PostStoreRequest;
 use App\Models\Post;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
@@ -52,6 +52,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
+        Gate::authorize('edit-post', $post);
         return view('admin.posts.edit', ['post'=>$post]);
     }
 
@@ -61,6 +62,7 @@ class PostController extends Controller
     public function update(Request $request, Post $post)
     {
         $post->update($request->all());
+        return redirect()->back()->with('success', 'Post updated successfully');
     }
 
     /**
